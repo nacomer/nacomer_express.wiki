@@ -75,8 +75,8 @@ GitHub Actionsでは一つのWorkflowの中に複数のジョブを定義する�
     - name: Lint code
       run: yarn lint
 ```
-実際に実行するコマンドはジョブステップとして記述します。
-記述する方法は`run`で実際にコマンドを指定する方法と`uses`で既に定義されたアクションを使用する方法の２つがあります。
+実際に実行するコマンドはジョブステップとして記述します。  
+記述する方法は`run`で実際にコマンドを指定する方法と`uses`で既に定義されたアクションを使用する方法の２つがあります。  
 自分で定義した[プライベートアクション](https://docs.github.com/ja/free-pro-team@latest/actions/creating-actions)を使用することも可能です。
 
 # 自動デプロイ
@@ -95,15 +95,15 @@ mainブランチに変更がpushされた場合にのみ実行されます
 jobs:
   deploy:
 ```
-GitHub Actionsでは一つのWorkflowの中に複数のジョブを定義することが出来ますが、ここではdeployというジョブのみを宣言しています。
-GitHub Actionsのyamlファイルでは一つのファイルに実行条件を一種類しか設定することができないため自動テストとファイルを分けています。
+GitHub Actionsでは一つのWorkflowの中に複数のジョブを定義することが出来ますが、ここではdeployというジョブのみを宣言しています。  
+GitHub Actionsのyamlファイルでは一つのファイルに実行条件を一種類しか設定することができないため自動テストとファイルを分けています。  
 厳密に言うとjobの中で条件を見て分岐することも可能ですが、わざわざやる必要もないので分離しています。
 
 ## 動作環境
 ```
     runs-on: ubuntu-latest
 ```
-ここで行うのはdockerイメージのビルドとAWS上でのデプロイ指示のため実行環境は特に詳細に指定していません。
+ここで行うのはdockerイメージのビルドとAWS上でのデプロイ指示のため実行環境は特に詳細に指定していません。  
 ジョブ実行環境の選択肢に関しては[こちら](https://docs.github.com/ja/free-pro-team@latest/actions/reference/workflow-syntax-for-github-actions#jobsjob_idruns-on)を参照。
 
 ## ジョブステップ
@@ -130,7 +130,7 @@ GitHub Actionsのyamlファイルでは一つのファイルに実行条件を�
 ```
 
 - dockerイメージをビルドしてECRへpush
-`${{ steps.login-ecr.outputs.registry }}`で前のステップ(`id: login-ecr`)で取得したregistry情報を取得しています。
+`${{ steps.login-ecr.outputs.registry }}`で前のステップ(`id: login-ecr`)で取得したregistry情報を取得しています。  
 `${{ secrets.AWS_ECR_REPO_NAME }}`ではレポジトリに保存されたECRのレポジトリ名を、`${{ github.sha }}`ではこのWorkflowのトリガとなったコミットのSHAを取得しています。
 ```
     - name: Build, tag, and push image to Amazon ECR # ECRイメージPush
@@ -183,8 +183,8 @@ GitHub Actionsのyamlファイルでは一つのファイルに実行条件を�
 ```
 
 ## ECSのタスク定義レンダリングについて
-[aws/task-definition.json](https://github.com/nacomer/nacomer_express/blob/main/aws/task-definition.json)で定義した雛形をもとにECSのタスク定義を作成・更新しています。（次のステップでデプロイ）
-ECSのタスク定義は一度ECSのコンソール上で作成したものをコピーし、下記のフィールドを削除したものになります。(deploy時に上書きされる項目のため)
+[aws/task-definition.json](https://github.com/nacomer/nacomer_express/blob/main/aws/task-definition.json)で定義した雛形をもとにECSのタスク定義を作成・更新しています。（次のステップでデプロイ）  
+ECSのタスク定義は一度ECSのコンソール上で作成したものをコピーし、下記のフィールドを削除したものになります。(deploy時に上書きされる項目のため)  
 (詳細は[Qiita記事](https://qiita.com/momotaro98/items/a0791969172ac94cfe47)参照)
 - compatibilities
 - taskDefinitionArn
