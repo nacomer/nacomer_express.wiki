@@ -190,5 +190,5 @@ ECSのタスク定義は一度ECSのコンソール上で作成したものを�
 - taskDefinitionArn
 - requiresAttributes
 - revision
-- status
+- status  
 このレンダリングジョブステップでは、雛形をもとに雛形で指定されているコンテナイメージを前段でプッシュしたコンテナイメージに上書きしています。
