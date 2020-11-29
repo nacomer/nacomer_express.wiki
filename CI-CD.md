@@ -129,7 +129,7 @@ GitHub Actionsのyamlファイルでは一つのファイルに実行条件を�
       uses: aws-actions/amazon-ecr-login@v1
 ```
 
-- dockerイメージをビルドしてECRへpush
+- dockerイメージをビルドしてECRへpush  
 `${{ steps.login-ecr.outputs.registry }}`で前のステップ(`id: login-ecr`)で取得したregistry情報を取得しています。  
 `${{ secrets.AWS_ECR_REPO_NAME }}`ではレポジトリに保存されたECRのレポジトリ名を、`${{ github.sha }}`ではこのWorkflowのトリガとなったコミットのSHAを取得しています。
 ```
